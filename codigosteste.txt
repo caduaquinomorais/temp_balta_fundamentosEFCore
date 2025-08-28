@@ -1,0 +1,60 @@
+CRUD NO PROGRAM ->
+
+using System.Security.Cryptography.X509Certificates;
+
+using Blog.Data;
+using Blog.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace Blog
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            using (var context = new BlogDataContext())
+            {
+                //Acho que esse foi o CREATE
+                //var tag = new Tag { Name = ".NET", Slug = "dotnet" };
+                //context.Tags.Add(tag); //Pelo o que entendi, fazemos tudo pelo Tags
+                //context.SaveChanges(); //Salva no banco
+
+                //var tag2 = new Tag { Name = "ASP.NET", Slug = "aspnet" };
+                //context.Tags.Add(tag2); //Pelo o que entendi, fazemos tudo pelo Tags
+                //context.SaveChanges(); //Salva no banco
+
+                //Acho que esse foi o UPDATE
+                //Caso eu queira fazer um update eu faço uma rehidratação. Pego algo do banco, leio e faço update e não inicia uma new tag
+                //var tag = context.Tags.FirstOrDefault(x => x.Id == 1);
+                //tag.Name = ".NET";
+                //tag.Slug = "dotnet";
+
+                //context.Update(tag);
+                //context.SaveChanges();
+
+                //Acredito que esse seja o REMOVE
+                //var tag = context.Tags.FirstOrDefault(x => x.Id == 1);
+
+                //context.Remove(tag);
+                //context.SaveChanges();
+
+                //Acredito que seja o SELECT = READ
+                //Usar AsNoTracking para uma performace melhor, mas apenas no READ
+                //var tags = context.Tags; //Não executou no banco - Apenas referência - Ou usar .ToList() e ai você realmente usa o banco (importante usar sempre tolist apenas no fim)
+                //foreach (var tag in tags) //Executou no banco
+                //{
+                //    System.Console.WriteLine(tag.Name);
+
+                //}
+
+                //var tag = context
+                //    .Tags
+                //    .AsNoTracking()
+                //    .FirstOrDefault(x => x.Id == 3);//singleordefault se tiver mais de um item com mesmo id vai dar erro mas seria o mesmo do firstordefault
+
+                //System.Console.WriteLine(tag?.Name);//interrogação pra null save, não dar erro caso nao exista o ID
+
+            }
+        }
+    }
+}
